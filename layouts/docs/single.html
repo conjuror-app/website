@@ -3,6 +3,7 @@
 
 <main class="docs-shell">
   <aside class="docs-sidebar" aria-label="Documentation sections" data-docs-sidebar>
+    <p class="docs-sidebar-label">On this page</p>
     <nav>
       {{ range (index .Fragments.Headings 0).Headings }}
         <a href="#{{ .ID }}">{{ .Title | plainify }}</a>
@@ -12,6 +13,7 @@
 
   <article class="docs-copy">
     <header class="docs-intro">
+      <p class="docs-eyebrow">Docs</p>
       <h1>{{ .Title }}</h1>
       <p>{{ .Params.description }}</p>
     </header>

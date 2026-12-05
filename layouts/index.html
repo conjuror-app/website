@@ -4,7 +4,9 @@
 
 <main id="top">
   <section class="hero section-dark" aria-labelledby="hero-title">
+    <div class="hero-glow" aria-hidden="true"></div>
     <div class="hero-copy reveal">
+      <p class="hero-brand">{{ site.Title }}</p>
       <p class="hero-category">{{ $home.hero.category }}</p>
       <h1 id="hero-title">{{ $home.hero.title.firstLine }}<br>{{ $home.hero.title.secondLine }} <em>{{ $home.hero.title.emphasis }}.</em></h1>
       <p>{{ $home.hero.description }}</p>
@@ -15,9 +17,11 @@
     </div>
 
     <div class="hero-product reveal" data-delay="1">
-      <div class="magic-trail" aria-hidden="true">
-        <span></span><span></span><span></span>
-      </div>
+      <svg class="magic-trail" viewBox="0 0 240 120" fill="none" aria-hidden="true">
+        <path class="magic-trail-path" d="M18 28 C 54 96, 122 118, 222 86" />
+        <circle class="magic-trail-spark magic-trail-spark--1" cx="222" cy="86" r="3.2" />
+        <circle class="magic-trail-spark magic-trail-spark--2" cx="168" cy="104" r="2.2" />
+      </svg>
       {{ partial "screenshot.html" (dict "class" "screenshot-frame--hero" "src" $home.hero.screenshot "alt" $home.hero.screenshotAlt "fetchPriority" "high") }}
       <p class="hero-instructions">{{ $home.hero.instructionsHTML | safeHTML }}</p>
     </div>
@@ -37,12 +41,11 @@
           <p>{{ $home.modes.descriptionHTML | safeHTML }}</p>
         </div>
       </div>
-      <p class="mode-selector-label" id="mode-selector-label">Choose a mode to preview</p>
+      <p class="mode-selector-label" id="mode-selector-label">Pick an act</p>
       <ol class="mode-list reveal" data-delay="1" aria-labelledby="mode-selector-label">
         {{ range $index, $mode := $home.modes.items }}
           <li{{ if eq $index 0 }} class="is-active"{{ end }}>
             <button type="button" data-mode-button="{{ $index }}" aria-controls="mode-screenshot" aria-pressed="{{ if eq $index 0 }}true{{ else }}false{{ end }}">
-              <span>{{ printf "%02d" (add $index 1) }}</span>
               <strong>{{ $mode.name }}</strong>
               <small>{{ $mode.description }}</small>
             </button>
@@ -98,10 +101,9 @@
         {{ partial "screenshot.html" (dict "class" "screenshot-frame--shortcuts" "src" $home.shortcuts.screenshot "alt" $home.shortcuts.screenshotAlt) }}
       </div>
     </section>
-
   </div>
 
-  <section class="privacy-feature" aria-labelledby="privacy-title">
+  <section class="privacy-feature reveal" aria-labelledby="privacy-title">
     <h2 id="privacy-title">{{ $home.privacy.title }}</h2>
     <div>
       <p>{{ $home.privacy.description }}</p>
@@ -111,6 +113,7 @@
   </section>
 
   <section class="closing section-dark" id="download" aria-labelledby="closing-title">
+    <div class="closing-glow" aria-hidden="true"></div>
     <span class="closing-star" aria-hidden="true">✦</span>
     <div class="closing-inner reveal">
       <h2 id="closing-title">{{ $home.closing.title.firstLine }}<br><em>{{ $home.closing.title.emphasis }}</em></h2>

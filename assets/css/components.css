@@ -23,7 +23,7 @@
   backdrop-filter: blur(18px) saturate(130%);
 }
 
-.brand { display: inline-flex; align-items: center; gap: 0.75rem; font-size: 1.2rem; font-weight: 760; letter-spacing: -0.025em; }
+.brand { display: inline-flex; align-items: center; gap: 0.75rem; font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; }
 .brand:focus-visible, nav a:focus-visible, .button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
 .site-header nav { margin-left: auto; display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.4rem); font-size: 0.96rem; }
 .site-header nav > a:not(.button) { color: #e7e5dc; transition: color 150ms ease; }
@@ -64,7 +64,11 @@
   transition: transform 150ms ease, box-shadow 150ms ease, background 150ms ease;
 }
 
-.button:hover { background: #ffdc66; box-shadow: 0 0 .8rem rgba(255,220,102,.52), 0 0 2.4rem rgba(243,200,75,.32), 0 1rem 2.5rem rgba(113,87,245,.24), inset 0 1px rgba(255,255,255,.58); }
+.button:hover {
+  transform: translateY(-1px);
+  background: #ffdc66;
+  box-shadow: 0 0.85rem 1.8rem rgba(243, 200, 75, 0.22), inset 0 1px rgba(255,255,255,.5);
+}
 .button--small { min-height: 2.85rem; padding: 0.65rem 1.15rem; border-radius: 0.7rem; }
 
 .download-control { position: relative; display: inline-flex; }
