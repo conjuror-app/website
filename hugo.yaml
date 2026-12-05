@@ -5,8 +5,8 @@ disableKinds:
   - taxonomy
   - term
 params:
-  description: A keyboard-first macOS launcher for apps, running apps, files, folders, quicklinks, emoji, clipboard history, Apple Shortcuts, system commands, calculations, conversions, dates, and timezones.
-  homeTitle: Keyboard-first macOS launcher
+  description: A keyboard-first macOS launcher for apps, files, emoji, clipboard, Shortcuts, and calculations. Stay on the keys.
+  homeTitle: Slight of keyboard
   shareImage: /images/avatar-conjuror.png
   shareImageAlt: Conjuror app icon
   downloadURL: https://github.com/conjuror-app/conjuror/releases/download/1.0.0-alpha.20/conjuror-1.0-alpha.20.zip
