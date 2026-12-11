@@ -1,127 +1,81 @@
 {{ define "main" }}
-{{ $home := hugo.Data.home }}
-{{ partial "site-header.html" (dict "homeHref" "#top" "featuresHref" "#features") }}
-
-<main id="top">
-  <section class="hero section-dark" aria-labelledby="hero-title">
-    <div class="hero-glow" aria-hidden="true"></div>
-    <div class="hero-copy reveal">
-      <p class="hero-brand">{{ site.Title }}</p>
-      <p class="hero-category">{{ $home.hero.category }}</p>
-      <h1 id="hero-title">{{ $home.hero.title.firstLine }}<br>{{ $home.hero.title.secondLine }} <em>{{ $home.hero.title.emphasis }}.</em></h1>
-      <p>{{ $home.hero.description }}</p>
-      <div class="hero-actions">
-        {{ partial "download-button.html" (dict "icon" "apple") }}
-        {{ partial "download-details.html" . }}
-      </div>
-    </div>
-
-    <div class="hero-product reveal" data-delay="1">
-      <svg class="magic-trail" viewBox="0 0 240 120" fill="none" aria-hidden="true">
-        <path class="magic-trail-path" d="M18 28 C 54 96, 122 118, 222 86" />
-        <circle class="magic-trail-spark magic-trail-spark--1" cx="222" cy="86" r="3.2" />
-        <circle class="magic-trail-spark magic-trail-spark--2" cx="168" cy="104" r="2.2" />
-      </svg>
-      {{ partial "screenshot.html" (dict "class" "screenshot-frame--hero" "src" $home.hero.screenshot "alt" $home.hero.screenshotAlt "fetchPriority" "high") }}
-      <p class="hero-instructions">{{ $home.hero.instructionsHTML | safeHTML }}</p>
-    </div>
-  </section>
-
-  <section class="modes-feature" id="features" aria-labelledby="modes-title">
-    <div class="modes-demo" data-modes-demo>
-      <div class="modes-copy reveal">
-        <div class="screenshot-frame modes-image" id="mode-screenshot">
-          {{ range $index, $mode := $home.modes.items }}
-            {{ $smallScreenshot := replace $mode.screenshot ".webp" "-900.webp" }}
-            <img class="mode-screenshot{{ if eq $index 0 }} is-active{{ end }}" src="{{ $mode.screenshot | relURL }}" srcset="{{ $smallScreenshot | relURL }} 900w, {{ $mode.screenshot | relURL }} 1500w" sizes="(max-width: 30.5rem) 72vw, (max-width: 52rem) 22rem, 28rem" alt="{{ $mode.screenshotAlt }}" width="1500" height="1080" data-mode-image="{{ $index }}"{{ if ne $index 0 }} aria-hidden="true"{{ end }}>
-          {{ end }}
-        </div>
-        <div class="modes-text">
-          <h2 id="modes-title">{{ $home.modes.title.prefix }} <kbd>{{ $home.modes.title.key }}</kbd> {{ $home.modes.title.suffix }}</h2>
-          <p>{{ $home.modes.descriptionHTML | safeHTML }}</p>
-        </div>
-      </div>
-      <p class="mode-selector-label" id="mode-selector-label">Pick an act</p>
-      <ol class="mode-list reveal" data-delay="1" aria-labelledby="mode-selector-label">
-        {{ range $index, $mode := $home.modes.items }}
-          <li{{ if eq $index 0 }} class="is-active"{{ end }}>
-            <button type="button" data-mode-button="{{ $index }}" aria-controls="mode-screenshot" aria-pressed="{{ if eq $index 0 }}true{{ else }}false{{ end }}">
-              <strong>{{ $mode.name }}</strong>
-              <small>{{ $mode.description }}</small>
-            </button>
-          </li>
-        {{ end }}
-      </ol>
-    </div>
-  </section>
-
-  <section class="files-feature section-dark" aria-labelledby="files-title">
-    <div class="files-copy reveal">
-      <h2 id="files-title">{{ $home.files.title.firstLine }}<br><em>{{ $home.files.title.emphasis }}</em> {{ $home.files.title.suffix }}</h2>
-      <p>{{ $home.files.descriptionHTML | safeHTML }}</p>
-    </div>
-    <div class="files-stage reveal" data-delay="1">
-      {{ partial "screenshot.html" (dict "class" "screenshot-frame--files" "src" $home.files.screenshot "alt" $home.files.screenshotAlt) }}
-    </div>
-  </section>
-
-  <section class="calculate-feature section-dark" aria-labelledby="calculate-title">
-    <div class="calculate-copy reveal">
-      <h2 id="calculate-title"><em>{{ $home.calculate.title.emphasis }}.</em><br>{{ $home.calculate.title.secondLine }}</h2>
-      <p>{{ $home.calculate.descriptionHTML | safeHTML }}</p>
-      <dl class="answer-examples">
-        {{ range $home.calculate.examples }}
-          <div><dt>{{ .label }}</dt><dd><code>{{ .input }}</code>{{ with .output }}<span>→</span><code>{{ . }}</code>{{ end }}</dd></div>
-        {{ end }}
-      </dl>
-      <a class="text-link" href="/docs/#calculations">See all calculations and conversions</a>
-    </div>
-    <div class="calculate-stage reveal" data-delay="1">
-      {{ partial "screenshot.html" (dict "class" "screenshot-frame--calculate" "src" $home.calculate.screenshot "alt" $home.calculate.screenshotAlt) }}
-    </div>
-  </section>
-
-  <div class="everyday-features section-dark">
-    <section class="emoji-feature" aria-labelledby="emoji-title">
-      <div class="emoji-copy reveal">
-        <h2 id="emoji-title">{{ $home.emoji.title.firstLine }}<br><em>{{ $home.emoji.title.emphasis }}</em> {{ $home.emoji.title.suffix }}</h2>
-        <p>{{ $home.emoji.descriptionHTML | safeHTML }}</p>
-      </div>
-      <div class="emoji-stage reveal" data-delay="1">
-        {{ partial "screenshot.html" (dict "class" "screenshot-frame--emoji" "src" $home.emoji.screenshot "alt" $home.emoji.screenshotAlt) }}
-      </div>
-    </section>
-
-    <section class="shortcuts-feature" aria-labelledby="shortcuts-title">
-      <div class="shortcuts-copy reveal">
-        <h2 id="shortcuts-title">{{ $home.shortcuts.title.firstLine }}<br>{{ $home.shortcuts.title.secondLine }} <em>{{ $home.shortcuts.title.emphasis }}.</em></h2>
-        <p>{{ $home.shortcuts.descriptionHTML | safeHTML }}</p>
-      </div>
-      <div class="shortcuts-stage reveal" data-delay="1">
-        {{ partial "screenshot.html" (dict "class" "screenshot-frame--shortcuts" "src" $home.shortcuts.screenshot "alt" $home.shortcuts.screenshotAlt) }}
-      </div>
-    </section>
-  </div>
-
-  <section class="privacy-feature reveal" aria-labelledby="privacy-title">
-    <h2 id="privacy-title">{{ $home.privacy.title }}</h2>
+  {{ $home := hugo.Data.home }}
+  <section class="hero" aria-labelledby="hero-title">
     <div>
+      <h1 id="hero-title">{{ $home.hero.firstLine }}<br>{{ $home.hero.secondLine }} <em>{{ $home.hero.emphasis }}</em></h1>
+      <p>Press <kbd>⌥ Space</kbd> to open {{ site.Title }}. {{ $home.hero.description }}</p>
+      <div class="row">
+        {{ partial "download-button.html" . }}
+        <span class="byline">
+          {{ site.Params.availability }} · <a href="/changelog/">{{ site.Params.releaseName }}</a><br>
+          macOS {{ site.Params.minimumMacOS }} or later
+        </span>
+      </div>
+    </div>
+    <figure>
+      <img class="pose" src="/images/familiar/fly.webp" width="1000" height="1000" alt="A black cat in a starry wizard hat riding a flying keyboard" fetchpriority="high">
+    </figure>
+    <svg class="twinkle" aria-hidden="true" viewBox="0 0 1000 500" preserveAspectRatio="none">
+      <defs><path id="star" d="M0 -12Q1 -1 10 0Q1 1 0 12Q-1 1 -10 0Q-1 -1 0 -12"/></defs>
+      <use href="#star" x="40" y="55"/><use href="#star" x="440" y="65"/>
+      <use href="#star" x="945" y="40"/><use href="#star" x="860" y="430"/>
+      <use href="#star" x="580" y="470"/><use href="#star" x="460" y="315"/>
+      <use href="#star" x="150" y="470"/><use href="#star" x="370" y="450"/>
+      <use href="#star" x="530" y="200"/><use href="#star" x="730" y="20"/>
+    </svg>
+  </section>
+  {{ partial "wave.html" . }}
+
+  <section class="try" id="features" aria-labelledby="demo-heading">
+    <h2 id="demo-heading">{{ partial "burst.html" . }}Try the launcher{{ partial "burst.html" . }}</h2>
+    <div class="switcher" role="group" aria-label="Launcher examples" hidden>
+      {{ range $i, $mode := $home.modes }}
+        <button class="mode" data-mode="{{ .id }}" data-label="{{ .label }}" data-prefix="{{ .prefix }}"
+          data-action="{{ .action }}" data-example="{{ .example }}" data-samples="{{ .samples | jsonify }}"
+          aria-pressed="{{ eq $i 0 }}">
+          <span class="tile">{{ partial "mode-icon.html" .id }}</span>{{ .label }}
+        </button>
+      {{ end }}
+    </div>
+    <div class="feature">
+      <div class="demo" hidden>
+        <div class="monitor">
+          {{ partial "wallpaper.html" . }}
+          <div class="launcher">
+            <label class="query">
+              <input aria-label="Search sample results" aria-describedby="demo-hint" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="none" maxlength="80">
+              <span></span>
+            </label>
+            <div class="results"></div>
+          </div>
+        </div>
+        <div class="try-prompt">
+          <span id="demo-hint" role="status">Type in the demo to search sample data.</span>
+          <button class="reset">Reset demo</button>
+        </div>
+        {{ partial "result-icons.html" . }}
+      </div>
+      {{ range $home.modes }}
+        <div class="explain" data-guide="{{ .id }}">
+          <h3>{{ .title }}</h3>
+          <p>{{ .description | safeHTML }}</p>
+          <a class="link" href="/docs/#{{ .guide }}" aria-label="Read the guide for {{ .label }}">Read the guide</a>
+        </div>
+      {{ end }}
+    </div>
+  </section>
+
+  <section class="local">
+    <img class="pose" src="/images/familiar/sleep.webp" width="920" height="460" loading="lazy" alt="The wizard cat sleeping on its keyboard">
+    <div>
+      <h2>{{ $home.privacy.title }}</h2>
       <p>{{ $home.privacy.description }}</p>
-      <p>{{ $home.privacy.detail }}</p>
-      <a class="text-link" href="/privacy/">How Conjuror handles your data</a>
+      <a class="link" href="/privacy/">How Conjuror handles your data</a>
     </div>
   </section>
-
-  <section class="closing section-dark" id="download" aria-labelledby="closing-title">
-    <div class="closing-glow" aria-hidden="true"></div>
-    <span class="closing-star" aria-hidden="true">✦</span>
-    <div class="closing-inner reveal">
-      <h2 id="closing-title">{{ $home.closing.title.firstLine }}<br><em>{{ $home.closing.title.emphasis }}</em></h2>
-      {{ partial "download-button.html" (dict "icon" true) }}
-      {{ partial "download-details.html" . }}
-    </div>
+  <section class="close" id="download">
+    <h2>Ready to try it?</h2>
+    {{ partial "download-button.html" . }}
+    <p>Prefer Homebrew? <a class="link" href="/docs/#install-with-homebrew">Installation guide</a></p>
   </section>
-</main>
-
-{{ partial "site-footer.html" (dict "homeHref" "#top" "showDocs" true) }}
 {{ end }}

@@ -1,25 +1,59 @@
 {{ define "main" }}
-{{ partial "site-header.html" (dict "homeHref" "/" "featuresHref" "/#features" "active" "docs" "class" "docs-header") }}
+  <div class="subhead">
+    <div>
+      <h1>How do I…</h1>
+      <div data-help-search hidden>
+        <p>Search by task, shortcut or mode.</p>
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/>
+            </g>
+          </svg>
+          <input aria-label="Search help" type="search" placeholder="Try “clipboard” or “/”">
+        </label>
+      </div>
+    </div>
+    <img class="pose" width="650" height="650" src="/images/familiar/find.webp" alt="The cat peering through a magnifying glass">
+  </div>
+  {{ partial "wave.html" . }}
 
-<main class="docs-shell">
-  <aside class="docs-sidebar" aria-label="Documentation sections" data-docs-sidebar>
-    <p class="docs-sidebar-label">On this page</p>
-    <nav>
-      {{ range (index .Fragments.Headings 0).Headings }}
-        <a href="#{{ .ID }}">{{ .Title | plainify }}</a>
+  {{ $sections := partial "sections.html" . }}
+  <div class="library">
+    <div class="menu" role="group" aria-label="Help topics" hidden>
+      {{ range $i, $group := hugo.Data.help }}
+        <button class="tab" data-group="{{ $i }}" aria-pressed="{{ eq $i 0 }}">
+          {{ partial "mode-icon.html" .icon }} {{ .title }}
+        </button>
       {{ end }}
-    </nav>
-  </aside>
-
-  <article class="docs-copy">
-    <header class="docs-intro">
-      <p class="docs-eyebrow">Docs</p>
-      <h1>{{ .Title }}</h1>
-      <p>{{ .Params.description }}</p>
-    </header>
-    {{ .Content }}
-  </article>
-</main>
-
-{{ partial "site-footer.html" (dict "homeHref" "/" "class" "docs-footer") }}
+    </div>
+    <div>
+      <h2 class="topic" aria-live="polite" hidden></h2>
+      <div class="answers">
+        {{ $used := slice }}
+        {{ range $i, $group := hugo.Data.help }}
+          {{ range $group.questions }}
+            {{ $id := index . 0 }}
+            {{ $title := index . 1 }}
+            {{ $matches := where $sections "id" $id }}
+            {{ if or (not $matches) (in $used $id) }}
+              {{ errorf "Missing or duplicate help section %q in data/help.yaml" $id }}
+            {{ end }}
+            {{ $used = $used | append $id }}
+            {{ with index $matches 0 }}
+              <details id="{{ .id }}" data-group="{{ $i }}" data-title="{{ .title }}"{{ if eq .id "getting-started" }} open{{ end }}>
+                <summary>{{ $title }}</summary>
+                <div class="answer prose">{{ .body }}</div>
+              </details>
+            {{ end }}
+          {{ end }}
+        {{ end }}
+        {{ range $sections }}
+          {{ if not (in $used .id) }}{{ errorf "Add %q to data/help.yaml" .id }}{{ end }}
+        {{ end }}
+      </div>
+      <p class="empty" hidden>No matching answers. <button class="link" data-clear>Clear search</button></p>
+      <p class="feedback">Still stuck? <a class="link" href="{{ site.Params.feedbackURL }}">Ask on GitHub</a></p>
+    </div>
+  </div>
 {{ end }}

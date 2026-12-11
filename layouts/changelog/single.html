@@ -1,15 +1,27 @@
 {{ define "main" }}
-{{ partial "site-header.html" (dict "homeHref" "/" "featuresHref" "/#features" "active" "changelog" "class" "docs-header") }}
-
-<main class="changelog-shell">
-  <article class="changelog-copy">
-    <header class="changelog-intro">
-      <h1>{{ .Title }}</h1>
-      <p>{{ .Params.description }}</p>
-    </header>
-    {{ .Content }}
-  </article>
-</main>
-
-{{ partial "site-footer.html" (dict "homeHref" "/" "showDocs" true "class" "docs-footer") }}
+  <div class="changes">
+    <div class="subhead">
+      <div>
+        <h1>What's new</h1>
+        <p>Release notes for the Conjuror alpha.</p>
+        {{ partial "download-button.html" . }}
+      </div>
+      <img class="pose" width="1000" height="1000" src="/images/familiar/fly.webp" alt="">
+    </div>
+    {{ partial "wave.html" . }}
+    <div class="history">
+      <div class="answers">
+        {{ range $i, $release := partial "sections.html" . }}
+          <details id="{{ .id }}"{{ if eq $i 0 }} open{{ end }}>
+            <summary>{{ replaceRE `^1\.0 alpha \(([0-9]+)\)$` "Alpha $1" .title }}</summary>
+            <div class="answer prose">
+              {{ .body }}
+              {{ if eq $i 0 }}<a class="link" href="{{ site.Params.releaseURL }}">Release on GitHub</a>{{ end }}
+            </div>
+          </details>
+        {{ end }}
+      </div>
+      <p class="feedback"><a href="{{ site.Params.repositoryURL }}/releases" class="link">All releases on GitHub</a></p>
+    </div>
+  </div>
 {{ end }}

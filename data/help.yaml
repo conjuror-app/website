@@ -1,0 +1,32 @@
+- title: First steps
+  icon: apps
+  questions:
+    - [getting-started, "Install Conjuror?"]
+    - [the-essentials, "Use the keyboard to pick a result?"]
+    - [seven-modes-one-launcher, "Switch between modes?"]
+    - [launcher-basics, "Change the launcher hotkey?"]
+- title: Apps and files
+  icon: files
+  questions:
+    - [applications, "Launch an app by name?"]
+    - [aliases-and-hotkeys, "Give an app an alias or hotkey?"]
+    - [excluded-apps, "Hide apps from search?"]
+    - [files-and-folders, "Find a file or folder?"]
+    - [running-apps, "Switch to an open app?"]
+    - [quicklinks-and-web-search, "Search a website?"]
+- title: Everyday tasks
+  icon: emoji
+  questions:
+    - [clipboard-history, "Paste something I copied earlier?"]
+    - [emoji, "Find an emoji?"]
+    - [calculations, "Do a calculation or conversion?"]
+- title: Controls
+  icon: system
+  questions:
+    - [apple-shortcuts, "Run an Apple Shortcut?"]
+    - [system-commands, "Use system commands?"]
+    - [settings, "Change my settings?"]
+- title: Privacy
+  icon: clipboard
+  questions:
+    - [permissions, "Review permissions and see what stays on my Mac?"]

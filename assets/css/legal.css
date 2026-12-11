@@ -1,8 +1,85 @@
-.legal-shell { min-height: 100vh; padding: 2rem var(--gutter) 7rem; background: var(--night); }
-.legal-brand { margin-bottom: 6rem; }
-.legal-copy { width: min(100%,48rem); margin: 0 auto; }
-.legal-copy h1 { max-width: none; font-family: var(--font-display); font-size: clamp(3.2rem, 6vw, 5.2rem); }
-.legal-copy h2 { margin: 2.5rem 0 1rem; font-family: var(--font-display); font-size: clamp(1.9rem, 3.5vw, 2.5rem); line-height: 1.12; }
-.legal-copy p { color: #cfced1; font-size: 1.1rem; line-height: 1.75; }
-.legal-copy a { color: var(--yellow); text-decoration: underline; text-underline-offset: .2em; }
-
+.legal {
+  max-width: 71ch;
+  margin: 4rem auto;
+  padding-inline: var(--pad);
+  box-sizing: content-box;
+}
+.prose {
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.prose h2 {
+  font-size: 1.85em;
+  margin: 1.4em 0 0.65em;
+}
+.prose h3 {
+  font-size: 1.3em;
+  margin: 1.3em 0 0.65em;
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose > :last-child {
+  margin-bottom: 0;
+}
+.prose p {
+  max-width: none;
+  margin: 0 0 1em;
+}
+.prose a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.prose a:hover {
+  color: var(--purple);
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.4em;
+}
+.prose li + li {
+  margin-top: 0.5em;
+}
+.prose code {
+  background: color-mix(in srgb, var(--yellow) 34%, transparent);
+  padding: 0.08em 0.3em;
+  border-radius: 0.3em;
+}
+.prose pre {
+  white-space: pre-wrap;
+  padding: 0.9em;
+  border-radius: 0.6em;
+  background: var(--paper);
+}
+.prose pre code {
+  background: none;
+  padding: 0;
+}
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25em 0;
+  font-size: 0.94em;
+}
+.prose th,
+.prose td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.65em 0.5em;
+  border-bottom: 1px solid color-mix(in srgb, var(--text) 20%, transparent);
+}
+.prose td:first-child {
+  min-width: 6em;
+}
+.docs-screenshot {
+  margin: 1.5em 0;
+}
+.docs-screenshot img {
+  border: var(--border);
+  border-radius: 1em;
+}
+.docs-screenshot figcaption {
+  font-size: 0.875em;
+  color: var(--muted);
+  margin-top: 0.6em;
+}

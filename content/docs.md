@@ -8,18 +8,20 @@ url: /docs/
 
 ## Getting started
 
+Conjuror needs macOS 26 or later. Install the free alpha with Homebrew or download the ZIP.
+
 ### Install with Homebrew
 
 Install the latest alpha from the [Conjuror Homebrew tap](https://github.com/conjuror-app/homebrew-tap):
 
 ```sh
-brew install conjuror-app/tap/conjuror@alpha
+brew install --cask conjuror-app/tap/conjuror@alpha
 ```
 
 Homebrew puts Conjuror in your Applications folder. To install a newer alpha, run:
 
 ```sh
-brew upgrade conjuror-app/tap/conjuror@alpha
+brew upgrade --cask conjuror-app/tap/conjuror@alpha
 ```
 
 ### Install manually
@@ -30,20 +32,21 @@ brew upgrade conjuror-app/tap/conjuror@alpha
 
 After either install method, open Conjuror and press `⌥ + Space` to show the launcher.
 
-### The essentials
+## The essentials
 
 | Keys | Action |
 | --- | --- |
 | `⌥ + Space` | Show or hide Conjuror |
 | `↑` `↓` | Move through results |
 | `←` `→` | Move through the emoji grid |
-| `Tab` | Cycle through launcher modes |
+| `Tab` | Cycle through enabled modes |
+| `Shift + Tab` | Cycle backwards |
 | `Return` | Open, paste, copy, or run the selection |
 | `⌘ + Return` | Reveal the selected app or file in Finder, or copy the selected emoji or clipboard item |
 | `⌥ + Return` | Search the web for the query |
 | `Escape` | Clear the query, or close Conjuror when the query is empty |
 
-### Seven modes, one launcher
+## Seven modes, one launcher
 
 | Mode | How to enter it | What Return does |
 | --- | --- | --- |
@@ -85,9 +88,7 @@ To change the main shortcut, open **Settings**, then **Apps**, and record a new 
 
 A mode shortcut can be a tap of `fn` (🌐) on its own. That needs Accessibility access. macOS can also use the 🌐 key, so Settings shows a warning until **Press 🌐 key to** is set to **Do Nothing** under **System Settings**, then **Keyboard**. If a shortcut cannot be registered, for example `fn` before Accessibility access is allowed, Conjuror tries again each time it becomes active.
 
-To change how the launcher looks, open **Settings**, then **General**, and choose **Launcher appearance**. Standard is the default. Minimal uses tighter spacing, smaller result rows, and hides the footer. Command Bar shows keyboard hints for available actions and previews the selected file or clipboard item beside the results.
-
-{{< docs-screenshot src="/images/screenshots/command-mode-files.webp" alt="Conjuror in Command Bar appearance searching files for Four Against, with a side-by-side PDF preview and keyboard hints for Open item and Reveal" caption="Command Bar appearance adds keyboard hints and a side-by-side preview in Files and Clipboard modes." >}}
+The current mode appears on the right of the search field. The selected result shows the available actions. Files and Clipboard show a preview beside the results.
 
 While the search field is active, you can use the standard shortcuts for copy, paste, cut, select all, undo, and redo.
 
@@ -103,7 +104,7 @@ Use `↑` and `↓` to select an app, then press Return or click the result to o
 
 Applications mode also includes System Settings sections. Search for a section such as `Bluetooth`, `Displays`, or `Software Update`, then open it to go to that pane. These results are on by default. Turn off **System Settings results** under **Settings**, then **Apps**, if you only want applications.
 
-### Aliases and hotkeys
+## Aliases and hotkeys
 
 Give an app a short alias to rank it first. With the alias `vs` for Visual Studio Code, typing `vs` puts Visual Studio Code at the top. Typing the start of an alias also finds the app, and the alias appears next to it in results.
 
@@ -113,7 +114,7 @@ An app hotkey opens the app from anywhere, or switches to it if it is already ru
 
 To add an alias or hotkey, open **Settings**, then **Apps**, choose **Aliases & Hotkeys**, click **Add…**, and pick an app. Aliases and hotkeys follow an app if you move it, as long as only one copy is installed. If a hotkey cannot be registered, for example because another app already uses it, your other hotkeys keep working.
 
-### Excluded apps
+## Excluded apps
 
 To hide an app from search and recent results, open **Settings**, then **Apps**, choose **Excluded**, click **Add…**, and pick the app. Exclusions match the app location, so exclude it again if you move it. An excluded app alias stops working. Its hotkey still works.
 
@@ -275,7 +276,7 @@ Enter a 12-hour or 24-hour time and use `to`, `in`, `->`, or `→` to convert it
 1:00 pm in PDT
 ```
 
-If you omit the source timezone, Conjuror starts from your Mac current timezone and applies its daylight-saving rules for the current date.
+If you omit the source timezone, Conjuror starts from your Mac’s current timezone and applies its daylight-saving rules for the current date.
 
 ### Currencies
 
@@ -312,11 +313,7 @@ To remove Emoji mode from the launcher, turn it off under **Settings**, then **E
 
 Clipboard history is off by default. Turn it on under **Settings**, then **Clipboard**, then type `#` or press `⌥ + ⇧ + V` to search text you have copied. Your most recent items come first. Each one shows the app it came from and how long ago you copied it.
 
-{{< docs-screenshot src="/images/screenshots/clipboard.webp" alt="Conjuror in Clipboard history mode listing recent text copies with their source app and age" caption="Clipboard history lists recent copies alongside the app they came from and when you copied them." >}}
-
 Press Return, or click an item, to paste it into the app you were using. Pasting needs Accessibility access. Until you allow it, Return copies the item instead. Press `⌘ + Return` to copy an item without pasting, or `⌃ + X` to remove it from your history.
-
-{{< docs-screenshot src="/images/screenshots/command-mode-clipboard.webp" alt="Conjuror in Command Bar appearance showing Clipboard history with a side-by-side text preview, source, character count, and Paste and Copy keyboard hints" caption="In Command Bar appearance, Clipboard history previews the selected copy beside the list." >}}
 
 Conjuror keeps plain text only. It skips text copied from password managers such as 1Password, Bitwarden, KeePassXC, Keychain Access, and Passwords, and anything an app marks as concealed or temporary. macOS may ask whether Conjuror can paste from other apps the first time it reads text you copied elsewhere.
 
@@ -338,7 +335,7 @@ Conjuror refreshes your Shortcuts each time you open Apple Shortcuts mode. Your 
 
 Open Settings from the menu bar item, or press `⌘ + ,` while Conjuror is active. The window opens on your currently active macOS Space. Choose a pane from the sidebar. You can resize the window vertically, and it remembers its height.
 
-- **General.** Turn launch at login on or off, choose the launcher appearance and accent colour, and set how many results appear before scrolling. Appearance choices are Standard, Minimal, and Command Bar. Accent choices include Cyan, Purple, Yellow, a custom colour, or Disabled.
+- **General.** Turn launch at login on or off and set how many results appear before scrolling.
 - **Apps.** Change the main launcher shortcut, choose whether application search includes System Settings sections and system commands, manage app aliases and hotkeys, and exclude apps from search.
 - **Shortcuts.** Turn Apple Shortcuts mode on or off and configure the shortcut that opens it directly.
 - **Emoji.** Turn Emoji mode on or off, configure the shortcut that opens it directly, and choose the skin tone Conjuror applies to supported emoji by default.
@@ -350,9 +347,7 @@ Open Settings from the menu bar item, or press `⌘ + ,` while Conjuror is activ
 
 The visible-results setting accepts values from 3 to 10. Launch at login is off by default. If macOS requires approval after you enable it, use **Open Login Items Settings** to finish setup.
 
-Use **Reset to Defaults** under Apps to restore all keyboard shortcuts, the accent colour, the visible-results setting, and the preferred emoji skin tone. It also removes all app aliases, app hotkeys, and excluded apps.
-
-{{< docs-screenshot src="/images/screenshots/settings-general.webp" alt="Conjuror General settings showing launch at login, launcher appearance, accent colour, and visible results" caption="General settings control launch behaviour, the launcher appearance and accent, and result count." >}}
+Use **Reset to Defaults** under Apps to restore all keyboard shortcuts, the visible-results setting, and the preferred emoji skin tone. It also removes all app aliases, app hotkeys, and excluded apps.
 
 ## Permissions
 

@@ -1,95 +1,199 @@
 @font-face {
-  font-family: "Fraunces";
-  font-style: normal;
-  font-weight: 500;
+  font-family: Fredoka;
+  src: url('/fonts/fredoka.woff2');
+  font-weight: 300 700;
   font-display: swap;
-  src: url("/fonts/fraunces-500-normal.woff2") format("woff2");
 }
-
 @font-face {
-  font-family: "Fraunces";
-  font-style: italic;
-  font-weight: 500;
+  font-family: DM;
+  src: url('/fonts/dm-sans-500-normal.woff2');
+  font-weight: 400 599;
   font-display: swap;
-  src: url("/fonts/fraunces-500-italic.woff2") format("woff2");
 }
-
 @font-face {
-  font-family: "Fraunces";
-  font-style: normal;
-  font-weight: 700;
+  font-family: DM;
+  src: url('/fonts/dm-sans-700-normal.woff2');
+  font-weight: 600 900;
   font-display: swap;
-  src: url("/fonts/fraunces-700-normal.woff2") format("woff2");
 }
-
-@font-face {
-  font-family: "Fraunces";
-  font-style: italic;
-  font-weight: 700;
-  font-display: swap;
-  src: url("/fonts/fraunces-700-italic.woff2") format("woff2");
+* {
+  box-sizing: border-box;
 }
-
-@font-face {
-  font-family: "DM Sans";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/dm-sans-400-normal.woff2") format("woff2");
+body,
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
 }
-
-@font-face {
-  font-family: "DM Sans";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("/fonts/dm-sans-500-normal.woff2") format("woff2");
+body {
+  container-type: inline-size;
+  max-width: 75rem;
+  margin: auto;
 }
-
-@font-face {
-  font-family: "DM Sans";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("/fonts/dm-sans-700-normal.woff2") format("woff2");
-}
-
 :root {
-  --night: #070a18;
-  --night-soft: #0d1227;
-  --ivory: #fff8e8;
-  --muted: #a9adbd;
-  --line: rgba(190, 201, 255, 0.2);
-  --violet: #7157f5;
-  --cyan: #48d5e8;
-  --yellow: #f3c84b;
-  --yellow-bright: #ffd34d;
-  --ink: #0b1022;
-  --gutter: clamp(1.25rem, 4.5vw, 4.5rem);
-  --max: 90rem;
-  --page-edge: max(var(--gutter), calc((100vw - var(--max)) / 2));
-  --radius: 1.45rem;
-  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, serif;
-  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
-  font-family: var(--font-sans);
-  color: var(--ivory);
-  background: var(--night);
-  font-synthesis: none;
+  overflow-x: clip;
+  --lilac: #cfc5ff;
+  --paper: #fff9e8;
+  --peach: #ffc8b0;
+  --ink: #251723;
+  --text: var(--ink);
+  --purple: #5843bb;
+  --yellow: #ffcf45;
+  --sheet: #fffcf4;
+  --muted: #615969;
+  --line: var(--ink);
+  --round: Fredoka, ui-rounded, 'Arial Rounded MT Bold', sans-serif;
+  --sans: DM, system-ui, sans-serif;
+  --shadow: 0.24em 0.26em 0 var(--line);
+  background: var(--paper);
+  color: var(--text);
+  color-scheme: light;
+}
+.site {
+  --pad: 6cqw;
+  --border: var(--stroke) solid var(--line);
+  --stroke: max(1.6px, 0.215cqw);
+  font: 500 clamp(1rem, 1.65cqw, 1.2rem)/1.48 var(--sans);
+}
+:root.night {
+  --lilac: #302458;
+  --paper: #201934;
+  --peach: #513052;
+  --text: #fff6e0;
+  --purple: #c7b6ff;
+  --sheet: #392d50;
+  --muted: #dacfe5;
+  --line: #110e21;
+  color-scheme: dark;
+}
+[hidden] {
+  display: none !important;
+}
+button,
+input,
+a,
+summary {
+  font: inherit;
+  color: inherit;
+}
+button,
+a,
+summary {
+  touch-action: manipulation;
+  cursor: pointer;
+}
+button,
+input {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  min-width: 0;
+}
+a {
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+:focus-visible {
+  outline: max(2px, 0.25cqw) solid var(--purple);
+  outline-offset: 3px;
+}
+button,
+a {
+  transition: transform 0.16s;
+}
+h1,
+h2,
+h3,
+.brand,
+nav,
+.cta,
+summary,
+.tab,
+.theme,
+.mode {
+  font: 650 1em/1.05 var(--round);
+}
+h1,
+h2,
+h3 {
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: 9.05cqw;
+  line-height: 0.92;
+  letter-spacing: -0.047em;
+}
+h2 {
+  font-size: 4.85cqw;
+}
+h3 {
+  font-size: 3.25cqw;
+}
+strong,
+b {
+  font-weight: 700;
+}
+p {
+  max-width: 58ch;
+  text-wrap: pretty;
+}
+kbd {
+  white-space: nowrap;
+  font:
+    600 0.9em/1.1 -apple-system,
+    BlinkMacSystemFont,
+    system-ui,
+    sans-serif;
+  background: var(--sheet);
+  border: 1px solid color-mix(in srgb, var(--text) 52%, transparent);
+  border-radius: 0.35em;
+  box-shadow: 0 0.1em color-mix(in srgb, var(--text) 50%, transparent);
+  padding: 0.08em 0.32em;
+}
+code {
+  font:
+    500 0.93em/1.4 Menlo,
+    monospace;
+  overflow-wrap: anywhere;
+}
+.link {
+  text-decoration: underline;
+  text-underline-offset: 0.21em;
+  font-weight: 700;
+}
+.link:hover {
+  color: var(--purple);
+}
+svg {
+  vertical-align: middle;
+  display: block;
+  fill: currentColor;
+  flex: none;
+}
+img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; background: var(--night); }
-body { margin: 0; overflow-x: hidden; background: var(--night); }
-button, input { font: inherit; }
-a { color: inherit; text-decoration: none; }
-svg { width: 1.25em; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
-.icon--filled { fill: currentColor; stroke: none; }
-kbd { font: inherit; }
-
-.section-dark {
-  background:
-    radial-gradient(circle at 75% 30%, rgba(71, 88, 182, 0.1), transparent 32rem),
-    var(--night);
+[id] {
+  scroll-margin-top: 1.5rem;
 }
-
-[id] { scroll-margin-top: 7rem; }
+.mode-icon {
+  stroke: var(--ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+  fill: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

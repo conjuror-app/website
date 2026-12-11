@@ -1,12 +1,15 @@
 baseURL: https://conjuror.app/
 locale: en-GB
 title: Conjuror
+markup:
+  highlight:
+    noClasses: false
 disableKinds:
   - taxonomy
   - term
 params:
-  description: A keyboard-first macOS launcher for apps, files, emoji, clipboard, Shortcuts, and calculations. Stay on the keys.
-  homeTitle: Slight of keyboard
+  description: A keyboard-first macOS launcher for apps, files, emoji, clipboard, Shortcuts, and calculations. Press ⌥ Space to get started.
+  homeTitle: Paws off the mouse
   shareImage: /images/avatar-conjuror.png
   shareImageAlt: Conjuror app icon
   downloadURL: https://github.com/conjuror-app/conjuror/releases/download/1.0.0-alpha.22/conjuror-1.0-alpha.22.zip
@@ -15,6 +18,7 @@ params:
   feedbackURL: https://github.com/conjuror-app/conjuror/issues
   availability: Free
   minimumMacOS: "26"
+  repositoryURL: https://github.com/conjuror-app/conjuror
   organizationURL: https://github.com/conjuror-app
   copyright:
     year: 2026
