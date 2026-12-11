@@ -57,17 +57,6 @@ body {
   --stroke: max(1.6px, 0.215cqw);
   font: 500 clamp(1rem, 1.65cqw, 1.2rem)/1.48 var(--sans);
 }
-:root.night {
-  --lilac: #302458;
-  --paper: #201934;
-  --peach: #513052;
-  --text: #fff6e0;
-  --purple: #c7b6ff;
-  --sheet: #392d50;
-  --muted: #dacfe5;
-  --line: #110e21;
-  color-scheme: dark;
-}
 [hidden] {
   display: none !important;
 }
@@ -114,7 +103,6 @@ nav,
 .cta,
 summary,
 .tab,
-.theme,
 .mode {
   font: 650 1em/1.05 var(--round);
 }

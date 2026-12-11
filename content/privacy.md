@@ -48,7 +48,7 @@ After a successful download, Conjuror refreshes the snapshot after 24 hours whil
 
 ## This website and downloads
 
-This static website is hosted on GitHub Pages. Its pages do not include analytics scripts or set cookies. If you switch between day and night mode, the site saves your choice in your browser. The launcher demo uses sample data and processes what you type in your browser. GitHub also hosts app downloads, issues, and discussions, and processes connection information such as IP addresses under its [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+This static website is hosted on GitHub Pages. Its pages do not include analytics scripts or set cookies. The launcher demo uses sample data and processes what you type in your browser. GitHub also hosts app downloads, issues, and discussions, and processes connection information such as IP addresses under its [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
 If you post an issue or discussion, the information you submit is visible publicly on GitHub. Share only the details you want to make public.
 

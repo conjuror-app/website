@@ -126,9 +126,6 @@
   .results.faces {
     grid-template-rows: repeat(3, 8.2cqw);
   }
-  .twinkle {
-    height: 48%;
-  }
   .try-prompt {
     font-size: 13px;
     margin-top: 3cqw;

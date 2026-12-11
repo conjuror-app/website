@@ -4,9 +4,5 @@
     <a href="/docs/"{{ if eq .Type "docs" }} aria-current="page"{{ end }}>Help</a>
     <a href="/changelog/"{{ if eq .Type "changelog" }} aria-current="page"{{ end }}>What's new</a>
     <a class="git" href="{{ site.Params.repositoryURL }}">GitHub</a>
-    <button class="theme" aria-label="Night mode" aria-pressed="false" hidden>
-      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.7 17A9.2 9.2 0 0 1 9 3a9.5 9.5 0 1 0 10.7 14M17 1q1 5 5 6-4 0-5 5-1-5-5-5 4-1 5-6"/></svg>
-      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.5"/><path style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round" d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
-    </button>
   </nav>
 </header>
