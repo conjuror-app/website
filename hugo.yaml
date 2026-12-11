@@ -10,8 +10,8 @@ disableKinds:
 params:
   description: A keyboard-first macOS launcher for apps, files, emoji, clipboard, Shortcuts, and calculations. Press ⌥ Space to get started.
   homeTitle: Paws off the mouse
-  shareImage: /images/avatar-conjuror.png
-  shareImageAlt: Conjuror app icon
+  shareImage: /images/conjuror-social.png
+  shareImageAlt: Conjuror, a keyboard-first macOS launcher. A black cat in a starry wizard hat rides a flying keyboard.
   downloadURL: https://github.com/conjuror-app/conjuror/releases/download/1.0.0-alpha.23/conjuror-1.0-alpha.23.zip
   releaseURL: https://github.com/conjuror-app/conjuror/releases/tag/1.0.0-alpha.23
   releaseName: Alpha 23
