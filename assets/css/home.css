@@ -32,10 +32,10 @@
   transform: rotate(-5deg);
   width: 100%;
 }
-.try {
+.showcase {
   padding: 5.3cqw var(--pad) 6.4cqw;
 }
-.try h2 {
+.showcase h2 {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -123,125 +123,12 @@
   align-items: center;
   gap: 5cqw;
 }
-.monitor {
-  isolation: isolate;
-  position: relative;
-  border: var(--border);
-  background: #ffab88;
+.feature .screenshot {
   border-radius: 2.1cqw;
   box-shadow: 0.46cqw 0.48cqw var(--line);
-  min-height: 29cqw;
-  display: grid;
-  grid-template-columns: 100%;
-  place-items: center;
-  padding: 3cqw 0;
-  overflow: hidden;
 }
-.wall {
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  z-index: -2;
-  inset: 0;
-}
-.launcher {
-  min-width: 0;
-  width: 86%;
-  color: #231628;
-  background: #fffaf1ed;
-  border: 1px solid #fff9;
-  box-shadow:
-    0 0.8cqw 2.6cqw #48234243,
-    inset 0 0.11cqw 0.12cqw #fff;
-  border-radius: 1.65cqw;
-  font:
-    500 max(0.8rem, 1.42cqw)/1.3 -apple-system,
-    BlinkMacSystemFont,
-    system-ui,
-    sans-serif;
-  padding: 0.5cqw;
-}
-.query {
-  display: flex;
-  align-items: center;
-  gap: 0.8em;
-  padding: 0.69cqw 0.85cqw 1.01cqw;
-  border-bottom: 1px solid #38284322;
-  margin-bottom: 0.45cqw;
-}
-.query input {
-  flex: 1;
-  font-size: max(0.9rem, 1.65cqw);
-  outline: 0;
-  caret-color: #5639d5;
-  color: #261737;
-}
-.query input::placeholder {
-  color: #615969;
-}
-.query:focus-within {
-  border-color: #704ecc;
-}
-.query span {
-  font-size: max(0.65rem, 1.11cqw);
-  background: #2617370f;
-  color: #554b5b;
-  padding: 0.3em 0.8em;
-  border-radius: 99px;
-}
-.result {
-  display: flex;
-  align-items: center;
-  text-align: left;
-  width: 100%;
-  gap: 0.6em;
-  padding: 0.48cqw 0.76cqw;
-  height: 3.5cqw;
-  border-radius: 0.85cqw;
-}
-.result.selected {
-  background: #442e5c19;
-}
-.result svg {
-  width: 2.35cqw;
-  height: 2.35cqw;
-}
-.result .result-name {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.result:not(.selected) small {
-  display: none;
-}
-.result small {
-  margin-left: auto;
-  font-size: 0.81em;
-  white-space: nowrap;
-  color: #564e5a;
-}
-.selected small {
-  border-radius: 2em;
-  padding: 0.2em 0.6em;
-  background: #341e4a14;
-  color: #2e2236;
-}
-.result:hover {
-  background: #54327112;
-}
-.results {
-  min-height: 10.5cqw;
-}
-.nothing {
-  padding: 1em 0.7em;
-}
-.result:focus-visible,
-.launcher button:focus-visible {
-  outline-color: #5237a3;
-  outline-offset: 0;
-}
-.demo {
-  min-width: 0;
+.switcher[hidden] ~ .feature {
+  margin-top: 4cqw;
 }
 .feature p {
   margin: 1em 0 1.25em;
@@ -249,20 +136,6 @@
 }
 .feature .link {
   font-size: 0.95em;
-}
-.try-prompt {
-  overflow-wrap: anywhere;
-  color: var(--muted);
-  display: flex;
-  gap: 0.65em;
-  align-items: center;
-  flex-wrap: wrap;
-  font-size: max(0.8125rem, 1.36cqw);
-  margin: 1.3cqw 0 0;
-}
-.try-prompt button {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
 }
 .local {
   display: grid;
@@ -290,58 +163,4 @@
 .close p {
   margin: 1.3em auto 0;
   font-size: max(0.875rem, 1.4cqw);
-}
-.results.split {
-  display: grid;
-  grid-template-columns: 51% 49%;
-  grid-template-rows: repeat(3, 3.5cqw);
-}
-.split button {
-  grid-column: 1;
-}
-.preview-pane {
-  grid-area: 1/2/4/3;
-  padding: 0.65em 0.8em;
-  margin-left: 0.3em;
-  border-left: 1px solid #58496438;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  gap: 0.45em;
-  text-align: center;
-  line-height: 1.2;
-  font-size: 0.9em;
-}
-.preview-pane svg {
-  width: 3.2em;
-  height: 3.2em;
-}
-.preview-pane small {
-  color: #625366;
-}
-.preview-pane span {
-  font-weight: 600;
-}
-.faces {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  grid-template-rows: repeat(3, 3.5cqw);
-}
-.faces .result {
-  justify-content: center;
-  font-size: 1.65em;
-}
-
-.emoji-status {
-  grid-column: 1/-1;
-  grid-row: 3;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.15em 0.7em 0;
-  border-top: 1px solid #35234f22;
-}
-.emoji-status small {
-  white-space: nowrap;
 }

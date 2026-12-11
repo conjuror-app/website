@@ -67,6 +67,13 @@ nav [aria-current='page'] {
   transform: translate(0.12em, 0.12em);
   box-shadow: 0.12em 0.13em var(--line);
 }
+.screenshot {
+  display: block;
+  overflow: hidden;
+  cursor: zoom-in;
+  border: var(--border);
+  border-radius: 1em;
+}
 footer {
   font-size: max(0.875rem, 1.42cqw);
   margin: 0 var(--pad);

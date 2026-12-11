@@ -1,0 +1,4 @@
+{{ $config := imageConfig (path.Join "static" .src) }}
+<a class="screenshot" href="{{ .src | relURL }}" aria-label="View full size — {{ .alt }}">
+  <img src="{{ .src | relURL }}" alt="{{ .alt }}" width="{{ $config.Width }}" height="{{ $config.Height }}" loading="lazy">
+</a>

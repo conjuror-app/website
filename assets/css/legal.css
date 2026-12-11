@@ -74,10 +74,6 @@
 .docs-screenshot {
   margin: 1.5em 0;
 }
-.docs-screenshot img {
-  border: var(--border);
-  border-radius: 1em;
-}
 .docs-screenshot figcaption {
   font-size: 0.875em;
   color: var(--muted);

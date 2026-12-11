@@ -106,11 +106,11 @@ Applications mode also includes System Settings sections. Search for a section s
 
 ## Aliases and hotkeys
 
-Give an app a short alias to rank it first. With the alias `vs` for Visual Studio Code, typing `vs` puts Visual Studio Code at the top. Typing the start of an alias also finds the app, and the alias appears next to it in results.
+Give an app a short alias to rank it first. For example, give Safari the alias `browser`. Typing `bro` puts Safari at the top with the alias beside it.
 
 An app hotkey opens the app from anywhere, or switches to it if it is already running. Press the hotkey again while the app is frontmost to hide it. App hotkeys work without opening the launcher.
 
-{{< docs-screenshot src="/images/screenshots/alias.webp" alt="Conjuror showing Helium first for the query bro, with its alias browser next to the result" caption="Typing the start of an alias ranks its app first and shows the alias beside it." >}}
+{{< docs-screenshot src="/images/screenshots/alias.webp" alt="Safari appears first for “bro” with its alias “browser” beside it." caption="Typing the start of an alias ranks its app first and shows the alias beside it." >}}
 
 To add an alias or hotkey, open **Settings**, then **Apps**, choose **Aliases & Hotkeys**, click **Add…**, and pick an app. Aliases and hotkeys follow an app if you move it, as long as only one copy is installed. If a hotkey cannot be registered, for example because another app already uses it, your other hotkeys keep working.
 
@@ -124,7 +124,7 @@ To hide an app from search and recent results, open **Settings**, then **Apps**,
 
 A quicklink opens a URL from the launcher. Type its keyword followed by search text, such as `gh swift testing`, to search GitHub for "swift testing". Typing part of a quicklink name also finds it, listed after matching apps. If you press Return on a keyword with nothing after it, Conjuror fills in the keyword so you can keep typing.
 
-{{< docs-screenshot src="/images/screenshots/quicklink.webp" alt="Conjuror showing the GitHub quicklink for gh swift testing and a Kagi web search row" caption="The GitHub quicklink searches for the text after its keyword. The last row searches the web." >}}
+{{< docs-screenshot src="/images/screenshots/quicklink.webp" alt="The query “gh swift testing” offers a GitHub search for “swift testing” and a DuckDuckGo search for the entire query." caption="The GitHub quicklink searches for the text after its keyword. The last row searches the web." >}}
 
 Conjuror includes Google (`g`), DuckDuckGo (`ddg`), GitHub (`gh`), and Wikipedia (`wiki`). Add, edit, or remove quicklinks under **Settings**, then **Quicklinks**. Put `{query}` in the URL where the search text should go, as in `https://kagi.com/search?q={query}`. A URL without `{query}` opens as written. Each quicklink opens in the default app for its URL unless you choose a different app. **Restore Built-ins** brings back any of the four built-in quicklinks you removed.
 
@@ -132,7 +132,7 @@ The last row in application results searches the web for your query. Select it a
 
 Your search text is sent to a site only when you open one of its quicklinks or a web search.
 
-{{< docs-screenshot src="/images/screenshots/settings-quicklinks.webp" alt="Conjuror Quicklinks settings showing Kagi as the web search fallback and the GitHub, Wikipedia, and Kagi quicklinks" caption="Manage quicklinks and choose the web search fallback from Settings, then Quicklinks." >}}
+{{< docs-screenshot src="/images/screenshots/settings-quicklinks.webp" alt="Quicklinks settings with DuckDuckGo as the fallback and Google, DuckDuckGo, GitHub and Wikipedia listed." caption="Manage quicklinks and choose the web search fallback from Settings, then Quicklinks." >}}
 
 ## Running apps
 
@@ -150,7 +150,7 @@ Type `@` to list running apps, then press Return to switch to one. Excluded apps
 
 Force quitting and quitting every app ask first. Press Return to confirm or Escape to cancel. Apps you hide stay hidden when the launcher closes.
 
-{{< docs-screenshot src="/images/screenshots/running-confirm.webp" alt="Conjuror in Running apps mode asking to confirm force quitting Rex, with Cancel and Force Quit buttons" caption="Force quit asks for confirmation before it runs." >}}
+{{< docs-screenshot src="/images/screenshots/running-confirm.webp" alt="Running apps asks whether to force quit Safari and warns that unsaved changes will be lost." caption="Force quit asks for confirmation before it runs." >}}
 
 ## System commands
 
@@ -170,7 +170,7 @@ Type a command name such as `lock`, `sleep`, or `empty trash`, and it appears al
 
 Empty Trash and Eject All Disks wait for a second Return before they run. Press Escape to cancel. Log Out, Restart, and Shut Down show the standard macOS confirmation.
 
-{{< docs-screenshot src="/images/screenshots/confirm.webp" alt="Conjuror showing Empty Trash selected with the prompt Empty Trash now? Press Return again" caption="Empty Trash waits for a second Return." >}}
+{{< docs-screenshot src="/images/screenshots/confirm.webp" alt="Empty Trash is selected with the options Cancel and Confirm Empty Trash." caption="Empty Trash waits for a second Return." >}}
 
 To remove system commands from the launcher, turn off **System commands** under **Settings**, then **Apps**.
 
@@ -238,6 +238,8 @@ Use `to`, `in`, `->`, or `→` to convert a quantity to a specific unit. You can
 2 years in days
 ```
 
+{{< docs-screenshot src="/images/screenshots/calculator-conversion.webp" alt="Conjuror converts 30 °C to 86 °F with the result selected." caption="Press Return to copy the conversion." >}}
+
 If you omit the target unit, Conjuror chooses a common counterpart. For example, it converts pounds to kilograms, centimetres to inches, miles to kilometres, or bare days to weeks, such as `1000 days`. US customary volume units use US definitions.
 
 Duration conversions support seconds, minutes, hours, days, weeks, months, and years. They use fixed average durations of 365.25 days per year and 30.4375 days per month, not calendar intervals. Results use unit symbols such as `wk`, `mo`, and `yr`.
@@ -295,7 +297,7 @@ You can use arithmetic in the amount. To name the source currency after the arit
 
 If you omit the target currency, Conjuror uses the currency from your regional settings. It downloads a complete rate snapshot from [Frankfurter](https://frankfurter.dev) daily after a successful refresh. Failed requests may be retried sooner. Your search text is never sent. The latest snapshot stays available offline. Disabling currency conversion removes the cached rates.
 
-{{< docs-screenshot src="/images/screenshots/settings-calculator.webp" alt="Conjuror Calculator settings showing the optional Currency conversion toggle enabled" caption="Turn optional daily exchange-rate downloads on or off from Settings, then Calculator." >}}
+{{< docs-screenshot src="/images/screenshots/settings-calculator.webp" alt="Calculator settings with Currency conversion turned off." caption="Turn optional daily exchange-rate downloads on or off from Settings, then Calculator." >}}
 
 ## Emoji
 
@@ -307,7 +309,7 @@ Leave the search empty to see recently used emoji first. To apply the same skin 
 
 To remove Emoji mode from the launcher, turn it off under **Settings**, then **Emoji**.
 
-{{< docs-screenshot src="/images/screenshots/settings-emoji.webp" alt="Conjuror Emoji settings showing Emoji enabled, the fn keyboard shortcut, and Light selected as the preferred skin tone" caption="Turn Emoji mode on or off, set its shortcut, and pick a default skin tone from Settings, then Emoji." >}}
+{{< docs-screenshot src="/images/screenshots/settings-emoji.webp" alt="Emoji settings with the mode enabled, Option Shift E as its shortcut and the default skin tone selected." caption="Turn Emoji mode on or off, set its shortcut, and pick a default skin tone from Settings, then Emoji." >}}
 
 ## Clipboard history
 
@@ -319,7 +321,7 @@ Conjuror keeps plain text only. It skips text copied from password managers such
 
 Under **Keep history for**, choose 1 day, 7 days, 30 days, 3 months, or forever. The default is 30 days. Conjuror keeps up to 1,000 items. **Clear History…** deletes every item. Turning clipboard history off deletes it too. Your history stays on your Mac.
 
-{{< docs-screenshot src="/images/screenshots/settings-clipboard.webp" alt="Conjuror Clipboard settings showing clipboard history enabled, the Option Shift V keyboard shortcut, Paste into apps allowed, 30 Days retention, and Clear History" caption="Enable clipboard history, check paste access, and manage retention from Settings, then Clipboard." >}}
+{{< docs-screenshot src="/images/screenshots/settings-clipboard.webp" alt="Clipboard history enabled with the Option Shift V shortcut, a Grant Access button for pasting into apps and 30 days of history." caption="Enable clipboard history, check paste access, and manage retention from Settings, then Clipboard." >}}
 
 ## Apple Shortcuts
 
@@ -345,6 +347,8 @@ Open Settings from the menu bar item, or press `⌘ + ,` while Conjuror is activ
 - **Quicklinks.** Add, edit, or remove quicklinks, restore the built-in ones, and choose the web search fallback.
 - **About.** Check the installed version and the status of each permission, report a bug, copy diagnostics for a bug report, and open the GitHub repository, licence, and credits.
 
+{{< docs-screenshot src="/images/screenshots/settings-general.webp" alt="General settings with Launch at login off and Visible results set to seven." >}}
+
 The visible-results setting accepts values from 3 to 10. Launch at login is off by default. If macOS requires approval after you enable it, use **Open Login Items Settings** to finish setup.
 
 Use **Reset to Defaults** under Apps to restore all keyboard shortcuts, the visible-results setting, and the preferred emoji skin tone. It also removes all app aliases, app hotkeys, and excluded apps.
@@ -361,7 +365,7 @@ Clipboard history needs permission to read text you copy in other apps. macOS as
 
 **Settings**, then **About**, shows the status of each permission and opens the matching page in System Settings.
 
-{{< docs-screenshot src="/images/screenshots/settings-about.webp" alt="Conjuror About settings showing the app version, support and diagnostics buttons, and permission statuses for Accessibility, Paste from other apps, and Protected folders" caption="Check permission status, copy diagnostics, and open System Settings from Settings, then About." >}}
+{{< docs-screenshot src="/images/screenshots/settings-about.webp" alt="About settings with the Conjuror version, support links and controls for Accessibility, pasteboard, protected folders and Automation." caption="Check permission status, copy diagnostics, and open System Settings from Settings, then About." >}}
 
 File search uses the on-device Spotlight index. macOS may ask before Conjuror can access Desktop, Documents, Downloads, or iCloud Drive. You can trigger those prompts from **Settings**, then **Files**.
 
