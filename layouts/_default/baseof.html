@@ -57,5 +57,6 @@
     {{ $script := $scripts | resources.Concat (printf "js/%s.js" (cond .IsHome "home" .Type)) | minify | fingerprint }}
     <script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" defer></script>
     {{ block "scripts" . }}{{ end }}
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "be056475f2804f8fb9d0ac9e4ce30f20"}'></script><!-- End Cloudflare Web Analytics -->
   </body>
 </html>
