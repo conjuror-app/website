@@ -1,6 +1,5 @@
 ---
-title: Documentation
-browserTitle: Documentation
+title: Help
 description: Install Conjuror and learn the modes and shortcuts.
 type: docs
 url: /docs/
