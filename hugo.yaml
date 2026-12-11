@@ -12,9 +12,9 @@ params:
   homeTitle: Paws off the mouse
   shareImage: /images/avatar-conjuror.png
   shareImageAlt: Conjuror app icon
-  downloadURL: https://github.com/conjuror-app/conjuror/releases/download/1.0.0-alpha.22/conjuror-1.0-alpha.22.zip
-  releaseURL: https://github.com/conjuror-app/conjuror/releases/tag/1.0.0-alpha.22
-  releaseName: Alpha 22
+  downloadURL: https://github.com/conjuror-app/conjuror/releases/download/1.0.0-alpha.23/conjuror-1.0-alpha.23.zip
+  releaseURL: https://github.com/conjuror-app/conjuror/releases/tag/1.0.0-alpha.23
+  releaseName: Alpha 23
   feedbackURL: https://github.com/conjuror-app/conjuror/issues
   availability: Free
   minimumMacOS: "26"
