@@ -1,0 +1,18 @@
+{{/* Group already rendered Markdown by its level-two headings. Keep Hugo's
+     original fragment IDs, nested headings, code blocks and shortcodes. */}}
+{{ $sections := slice }}
+{{ $parts := split .Content "<h2 " }}
+{{ if strings.TrimSpace (index $parts 0) }}
+  {{ errorf "%s must start with a level-two heading" .File.Path }}
+{{ end }}
+{{ range after 1 $parts }}
+  {{ $match := strings.FindRESubmatch `(?s)^id="([^"]+)">(.+?)</h2>(.*)$` . 1 }}
+  {{ if not $match }}{{ errorf "Invalid section heading in %s" $.File.Path }}{{ end }}
+  {{ $section := index $match 0 }}
+  {{ $sections = $sections | append (dict
+    "id" (index $section 1)
+    "title" (index $section 2 | plainify)
+    "body" (index $section 3 | safeHTML)
+  ) }}
+{{ end }}
+{{ return $sections }}

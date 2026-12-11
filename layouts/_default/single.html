@@ -1,9 +1,7 @@
 {{ define "main" }}
-  <main class="legal-shell">
-    {{ partial "brand.html" (dict "href" "/" "label" "Conjuror home" "class" "legal-brand") }}
-    <article class="legal-copy">
-      <h1>{{ .Title }}</h1>
-      {{ .Content }}
-    </article>
-  </main>
+  <div class="subhead">
+    <h1>{{ .Title }}</h1>
+  </div>
+  {{ partial "wave.html" . }}
+  <article class="legal prose">{{ .Content }}</article>
 {{ end }}

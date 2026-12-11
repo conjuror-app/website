@@ -1,94 +1,87 @@
 hero:
-  category: Slight of keyboard
-  title:
-    firstLine: Pull an app
-    secondLine: out of
-    emphasis: thin air
-  description: Type a few letters. Hit Return. Conjuror opens the app, file, emoji, Shortcut, or clipboard scrap you meant.
-  screenshot: /images/screenshots/apps.webp
-  screenshotAlt: Conjuror showing applications matching "cal" with Calculator selected
-  instructionsHTML: Press <kbd>⌥ Space</kbd>, type an app, then <kbd>Return</kbd> to launch.
+  firstLine: Paws off
+  secondLine: the
+  emphasis: mouse.
+  description: Open apps, find files and run Shortcuts from your Mac keyboard.
 modes:
-  title:
-    prefix: Seven acts. One
-    key: tab
-    suffix: between curtains.
-  descriptionHTML: Start in Apps for launches, Settings, and quick maths. Press <kbd>Tab</kbd> to move to Shortcuts, Emoji, Clipboard, Files, Running apps, or System commands.
-  items:
-    - name: Apps
-      description: Launch, calculate, or open Settings.
-      screenshot: /images/screenshots/mode-apps.webp
-      screenshotAlt: Conjuror in Apps mode
-    - name: Shortcuts
-      description: Cue a Shortcut and run it.
-      screenshot: /images/screenshots/mode-shortcuts.webp
-      screenshotAlt: Conjuror in Shortcuts mode
-    - name: Emoji
-      description: Search, pick, and paste.
-      screenshot: /images/screenshots/mode-emoji.webp
-      screenshotAlt: Conjuror in Emoji mode
-    - name: Clipboard
-      description: Paste something you copied earlier.
-      screenshot: /images/screenshots/mode-clipboard.webp
-      screenshotAlt: Conjuror in Clipboard history mode listing recent copies
-    - name: Files
-      description: Open a file or folder.
-      screenshot: /images/screenshots/mode-files.webp
-      screenshotAlt: Conjuror in Files mode
-    - name: Running apps
-      description: Switch to, hide, or quit an app.
-      screenshot: /images/screenshots/mode-running.webp
-      screenshotAlt: Conjuror in Running apps mode listing open apps
-    - name: System commands
-      description: Lock, sleep, or restart.
-      screenshot: /images/screenshots/mode-commands.webp
-      screenshotAlt: Conjuror in System commands mode
-files:
-  title:
-    firstLine: Forget the filename.
-    emphasis: Still find
-    suffix: the file.
-  descriptionHTML: Type <kbd>/</kbd>, enter what you remember, and press <kbd>Return</kbd>. Conjuror searches your Spotlight index and opens the match.
-  screenshot: /images/screenshots/files.webp
-  screenshotAlt: Conjuror showing the Four Against Darkness folder and matching PDF files
-calculate:
-  title:
-    emphasis: Do the maths.
-    secondLine: Vanish the Calculator.
-  descriptionHTML: Type a percentage, conversion, or sum. Press <kbd>Return</kbd>. Conjuror copies the answer so you can paste it in the app you left.
-  screenshot: /images/screenshots/calculator-conversion.webp
-  screenshotAlt: Conjuror converting 10 kilometres to miles
-  examples:
-    - label: Percentages
-      input: 20% of 50
-      output: "10"
-    - label: Distance
-      input: 10 km to miles
-      output: ≈ 6.21 mi
-    - label: Temperature
-      input: 30 °C to °F
-      output: 86 °F
-emoji:
-  title:
-    firstLine: Think "party".
-    emphasis: Get
-    suffix: the confetti.
-  descriptionHTML: Type <kbd>:</kbd>, search with everyday words, and press <kbd>Return</kbd>. The emoji pastes into the app you were using.
-  screenshot: /images/screenshots/emoji.webp
-  screenshotAlt: Conjuror Emoji mode showing results for "party"
-shortcuts:
-  title:
-    firstLine: Your Shortcuts.
-    secondLine: Ready on
-    emphasis: cue
-  descriptionHTML: Keep favourite Apple Shortcuts close. Type <kbd>&gt;</kbd>, find the name, and press <kbd>Return</kbd> to run it.
-  screenshot: /images/screenshots/shortcuts.webp
-  screenshotAlt: Conjuror showing available Apple Shortcuts
+  - id: apps
+    label: Apps
+    prefix: ";"
+    guide: applications
+    title: Open an app
+    description: Type part of an app’s name. Use the arrow keys to choose a match, then press <kbd>Return</kbd> to open it.
+    example: cal
+    action: Open
+    samples: [Calculator, Calendar, Safari]
+  - id: shortcuts
+    label: Shortcuts
+    prefix: ">"
+    guide: apple-shortcuts
+    title: Run a Shortcut
+    description: Type <kbd>&gt;</kbd> and a Shortcut’s name. Press <kbd>Return</kbd> to run it. Shortcuts that need input stay out of the list.
+    example: focus
+    action: Run
+    samples: [Focus timer, Work focus, Reading focus]
+  - id: emoji
+    label: Emoji
+    prefix: ":"
+    guide: emoji
+    title: Find an emoji
+    description: Type <kbd>:</kbd> and a keyword. Press <kbd>Return</kbd> to paste with Accessibility access, or <kbd>⌘ Return</kbd> to copy.
+    example: cat
+    action: Paste
+    samples:
+      - 😺 Grinning cat
+      - 🐈 Cat
+      - 🐈‍⬛ Black cat
+      - 😸 Grinning cat with smiling eyes
+      - 😹 Cat with tears of joy
+      - 😻 Smiling cat with heart eyes
+      - 😼 Cat with wry smile
+      - 😽 Kissing cat
+      - 🙀 Weary cat
+      - 😿 Crying cat
+      - 😾 Pouting cat
+      - 🐱 Cat face
+      - 🎉 Party popper
+      - 🥳 Partying face
+      - 😂 Face with tears of joy
+  - id: clipboard
+    label: Clipboard
+    prefix: "#"
+    guide: clipboard-history
+    title: Paste it again
+    description: Turn on history in Clipboard settings. Type <kbd>#</kbd> and a word you copied. <kbd>Return</kbd> pastes with Accessibility access or copies without it.
+    example: train
+    action: Paste
+    samples: ["Train at 09:15", Train ticket reference, Train times to York]
+  - id: files
+    label: Files
+    prefix: "/"
+    guide: files-and-folders
+    title: Find a file
+    description: Type <kbd>/</kbd> and at least two letters of a filename. Press <kbd>Return</kbd> to open it or <kbd>⌘ Return</kbd> to reveal it in Finder.
+    example: invoice
+    action: Open
+    samples: [Invoice.pdf, Invoices, April invoice.pdf, Quarterly report.pdf]
+  - id: running
+    label: Running
+    prefix: "@"
+    guide: running-apps
+    title: Switch apps
+    description: Type <kbd>@</kbd> to list your open apps. Press <kbd>Return</kbd> to switch to one, or <kbd>⌘ H</kbd> to hide it.
+    example: ""
+    action: Switch
+    samples: [Safari, Calendar, Calculator]
+  - id: system
+    label: System
+    prefix: "!"
+    guide: system-commands
+    title: Put your Mac to sleep
+    description: Type <kbd>!</kbd> to see system commands. Search for sleep, then press <kbd>Return</kbd>. The demo leaves your Mac awake.
+    example: sleep
+    action: Run
+    samples: [Sleep, Sleep Displays, Lock Screen, Toggle Dark Mode]
 privacy:
-  title: Nothing leaves the stage.
-  description: Apps, files, emoji, clipboard history, and calculations stay on your Mac. No account.
-  detail: Currency conversion is optional. It downloads exchange rates, never your search text. Quicklinks and web search send a query only when you open a site.
-closing:
-  title:
-    firstLine: The trick was
-    emphasis: your keyboard.
+  title: What stays on your Mac?
+  description: Conjuror searches apps, files and clipboard history locally. A website only gets your query when you open a quicklink or web search.

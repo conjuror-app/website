@@ -1,4 +1,4 @@
-<a class="brand{{ with .class }} {{ . }}{{ end }}" href="{{ .href }}"{{ with .label }} aria-label="{{ . }}"{{ end }}>
-  {{ partial "app-icon.html" (dict "class" "app-icon--small") }}
-  <span>{{ site.Title }}</span>
+<a class="brand" href="/" aria-label="Conjuror home">
+  <svg viewBox="0 0 44 40" aria-hidden="true"><path d="M4 16Q0 -5 8 2L17 9Q22 8 27 9L37 2Q44 -4 40 16C49 43 -5 43 4 16"/><g fill="var(--lilac)"><ellipse cx="15" cy="21" rx="4.5" ry="6.6"/><ellipse cx="29" cy="21" rx="4.5" ry="6.6"/></g><path d="m10 19 5 3-5 1m14-4 5 3-5 1"/><path d="M18 29q4 4 8 0" style="stroke:var(--lilac);stroke-width:2;fill:none;stroke-linecap:round"/></svg>
+  {{ site.Title }}
 </a>

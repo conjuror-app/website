@@ -8,6 +8,12 @@ hugo server
 
 The generated site is written to `public/` by `hugo --minify`.
 
+## Familiar
+
+The launcher demo uses local sample data in `data/home.yaml`. Each mode links to an answer in the manual. Its `guide` value is the ID of a level-two heading in `content/docs.md`.
+
+To add a help answer, write a level-two section in `content/docs.md` and add its heading ID and question to a group in `data/help.yaml`. Keep existing heading IDs stable for links into the manual. Hugo checks that each section has one matching question. Use level-three headings within an answer.
+
 ## Changelog
 
 The app repository's `CHANGELOG.md` is the source of truth. To publish its released versions on the website, run:

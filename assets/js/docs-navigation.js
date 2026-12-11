@@ -1,41 +1,66 @@
-const docsSidebar = document.querySelector('[data-docs-sidebar]');
+const search = document.querySelector('.search input');
+const groups = [...document.querySelectorAll('.tab')];
+const answers = [...document.querySelectorAll('details')];
+const heading = document.querySelector('.topic');
+const index = answers.map((answer) => {
+  const text = [answer.dataset.title, answer.textContent, groups[answer.dataset.group].textContent].join(
+    ' ',
+  );
+  return text.toLowerCase().replace(/\s+/g, ' ');
+});
+let currentGroup = '0';
 
-if (docsSidebar) {
-  const links = [...docsSidebar.querySelectorAll('a[href^="#"]')];
-  const sections = links
-    .map((link) => ({ link, section: document.querySelector(link.hash) }))
-    .filter(({ section }) => section);
-  let currentSection;
-  let ticking = false;
+function filterAnswers(active) {
+  const query = search.value.trim().toLowerCase();
+  const matches = answers.filter((answer, i) => {
+    const visible = query ? index[i].includes(query) : answer.dataset.group === currentGroup;
+    answer.hidden = !visible;
+    answer.open = false;
+    return visible;
+  });
+  const first = active || matches[0];
+  if (first) first.open = true;
 
-  const updateCurrentSection = () => {
-    const marker = Math.min(window.innerHeight * 0.25, 160);
-    const visibleSections = sections.filter(({ section }) => section.getBoundingClientRect().top <= marker);
-    const atPageEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
-    const nextSection = atPageEnd ? sections.at(-1) : (visibleSections.at(-1) ?? sections[0]);
-
-    if (nextSection && nextSection !== currentSection) {
-      sections.forEach(({ link }) => {
-        link.classList.remove('active');
-        link.removeAttribute('aria-current');
-      });
-      nextSection.link.classList.add('active');
-      nextSection.link.setAttribute('aria-current', 'location');
-      currentSection = nextSection;
-    }
-
-    ticking = false;
-  };
-
-  const requestCurrentSectionUpdate = () => {
-    if (!ticking) {
-      window.requestAnimationFrame(updateCurrentSection);
-      ticking = true;
-    }
-  };
-
-  updateCurrentSection();
-  window.addEventListener('scroll', requestCurrentSectionUpdate, { passive: true });
-  window.addEventListener('resize', requestCurrentSectionUpdate);
-  window.addEventListener('hashchange', requestCurrentSectionUpdate);
+  groups.forEach((button) => {
+    button.setAttribute('aria-pressed', String(!query && button.dataset.group === currentGroup));
+  });
+  heading.textContent = query
+    ? `${matches.length} ${matches.length === 1 ? 'answer' : 'answers'}`
+    : groups[currentGroup].textContent;
+  document.querySelector('.answers').hidden = matches.length === 0;
+  document.querySelector('.empty').hidden = matches.length !== 0;
 }
+
+function selectGroup(group, active) {
+  search.value = '';
+  currentGroup = group;
+  filterAnswers(active);
+}
+
+function clearFragment() {
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+}
+
+groups.forEach((button) => {
+  button.addEventListener('click', () => {
+    clearFragment();
+    selectGroup(button.dataset.group);
+    if (heading.getBoundingClientRect().top < 0) heading.scrollIntoView();
+  });
+});
+search.addEventListener('input', () => {
+  clearFragment();
+  filterAnswers();
+});
+document.querySelector('[data-clear]').addEventListener('click', () => {
+  selectGroup(currentGroup);
+  search.focus();
+});
+document.querySelector('.answers').addEventListener('reveal', (event) => {
+  selectGroup(event.target.dataset.group, event.target);
+});
+
+document.querySelector('[data-help-search]').hidden = false;
+document.querySelector('.menu').hidden = false;
+heading.hidden = false;
+filterAnswers();

@@ -8,7 +8,7 @@
     {{ $shareImage := site.Params.shareImage | absURL }}
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#070a18">
+    <meta name="theme-color" content="#cfc5ff">
     <meta name="description" content="{{ $description }}">
     <meta property="og:title" content="{{ $title }}">
     <meta property="og:description" content="{{ $description }}">
@@ -26,9 +26,13 @@
     <meta name="twitter:image:alt" content="{{ site.Params.shareImageAlt }}">
     <link rel="canonical" href="{{ .Permalink }}">
     <title>{{ $title }}</title>
-    <link rel="preload" href="/fonts/fraunces-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/fonts/fraunces-700-italic.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/fonts/dm-sans-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/dm-sans-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <script>
+      try {
+        if (localStorage.getItem('theme') === 'night') document.documentElement.classList.add('night')
+      } catch {}
+    </script>
     {{ $styles := slice
       (resources.Get "css/foundations.css")
       (resources.Get "css/components.css")
@@ -44,17 +48,18 @@
     {{ block "head" . }}{{ end }}
   </head>
   <body>
-    {{ block "main" . }}{{ end }}
-    {{ $script := slice
-      (resources.Get "js/reveal.js")
-      (resources.Get "js/header.js")
-      (resources.Get "js/modes.js")
-      (resources.Get "js/docs-navigation.js")
-      (resources.Get "js/easter-egg.js")
-      | resources.Concat "js/main.js"
-      | minify
-      | fingerprint
-    }}
+    <div class="site">
+      {{ partial "site-header.html" . }}
+      <main id="top">{{ block "main" . }}{{ end }}</main>
+      {{ partial "site-footer.html" . }}
+    </div>
+    {{ $scripts := slice (resources.Get "js/site.js") (resources.Get "js/easter-egg.js") }}
+    {{ if .IsHome }}
+      {{ $scripts = $scripts | append (resources.Get "js/modes.js") }}
+    {{ else if eq .Type "docs" }}
+      {{ $scripts = $scripts | append (resources.Get "js/docs-navigation.js") }}
+    {{ end }}
+    {{ $script := $scripts | resources.Concat (printf "js/%s.js" (cond .IsHome "home" .Type)) | minify | fingerprint }}
     <script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" defer></script>
     {{ block "scripts" . }}{{ end }}
   </body>

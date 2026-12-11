@@ -1,3 +1,0 @@
-<div class="screenshot-frame {{ .class }}"{{ with .delay }} data-delay="{{ . }}"{{ end }}>
-  <img src="{{ .src | relURL }}" alt="{{ .alt }}" width="1500" height="1080"{{ with .fetchPriority }} fetchpriority="{{ . }}"{{ else }} loading="lazy"{{ end }}>
-</div>
