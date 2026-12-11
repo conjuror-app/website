@@ -55,10 +55,10 @@
   h3 {
     font-size: 7cqw;
   }
-  .try {
+  .showcase {
     padding: 10cqw var(--pad);
   }
-  .try h2 {
+  .showcase h2 {
     font-size: 8cqw;
   }
   .switcher {
@@ -88,47 +88,9 @@
     align-items: stretch;
     gap: 6cqw;
   }
-  .monitor {
-    min-height: 56cqw;
+  .feature .screenshot {
     border-radius: 5cqw;
     box-shadow: 3px 3px var(--line);
-  }
-  .launcher {
-    font-size: 3.55cqw;
-    padding: 1.2cqw;
-    border-radius: 4.2cqw;
-    width: 90%;
-  }
-  .query {
-    padding: 1.35cqw 2cqw 2cqw;
-    margin-bottom: 1cqw;
-  }
-  .query input {
-    font-size: max(16px, 4cqw);
-  }
-  .query span {
-    font-size: 2.85cqw;
-  }
-  .result {
-    height: 8.2cqw;
-    border-radius: 1.9cqw;
-    padding: 1cqw 1.8cqw;
-    gap: 0.6em;
-  }
-  .result svg {
-    width: 5.7cqw;
-    height: 5.7cqw;
-  }
-  .results {
-    min-height: 24.6cqw;
-  }
-  .results.split,
-  .results.faces {
-    grid-template-rows: repeat(3, 8.2cqw);
-  }
-  .try-prompt {
-    font-size: 13px;
-    margin-top: 3cqw;
   }
   .feature p {
     margin: 0.6em 0 1em;

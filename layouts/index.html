@@ -18,43 +18,25 @@
   </section>
   {{ partial "wave.html" . }}
 
-  <section class="try" id="features" aria-labelledby="demo-heading">
-    <h2 id="demo-heading">{{ partial "burst.html" . }}Try the launcher{{ partial "burst.html" . }}</h2>
-    <div class="switcher" role="group" aria-label="Launcher examples" hidden>
+  <section class="showcase" id="features" aria-labelledby="features-heading">
+    <h2 id="features-heading">{{ partial "burst.html" . }}Explore the launcher{{ partial "burst.html" . }}</h2>
+    <div class="switcher" role="group" aria-label="Launcher modes" hidden>
       {{ range $i, $mode := $home.modes }}
-        <button class="mode" data-mode="{{ .id }}" data-label="{{ .label }}" data-prefix="{{ .prefix }}"
-          data-action="{{ .action }}" data-example="{{ .example }}" data-samples="{{ .samples | jsonify }}"
-          aria-pressed="{{ eq $i 0 }}">
+        <button class="mode" data-mode="{{ .id }}" aria-controls="mode-{{ .id }}" aria-pressed="{{ eq $i 0 }}">
           <span class="tile">{{ partial "mode-icon.html" .id }}</span>{{ .label }}
         </button>
       {{ end }}
     </div>
-    <div class="feature">
-      <div class="demo" hidden>
-        <div class="monitor">
-          {{ partial "wallpaper.html" . }}
-          <div class="launcher">
-            <label class="query">
-              <input aria-label="Search sample results" aria-describedby="demo-hint" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="none" maxlength="80">
-              <span></span>
-            </label>
-            <div class="results"></div>
-          </div>
-        </div>
-        <div class="try-prompt">
-          <span id="demo-hint" role="status">Type in the demo to search sample data.</span>
-          <button class="reset">Reset demo</button>
-        </div>
-        {{ partial "result-icons.html" . }}
-      </div>
-      {{ range $home.modes }}
-        <div class="explain" data-guide="{{ .id }}">
+    {{ range $home.modes }}
+      <div class="feature" id="mode-{{ .id }}">
+        {{ partial "screenshot.html" (dict "src" (printf "/images/screenshots/mode-%s.webp" .id) "alt" .alt) }}
+        <div>
           <h3>{{ .title }}</h3>
           <p>{{ .description | safeHTML }}</p>
           <a class="link" href="/docs/#{{ .guide }}" aria-label="Read the guide for {{ .label }}">Read the guide</a>
         </div>
-      {{ end }}
-    </div>
+      </div>
+    {{ end }}
   </section>
 
   <section class="local">
