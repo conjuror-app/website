@@ -140,13 +140,6 @@ summary:focus-visible {
 .history .answers {
   box-shadow: none;
 }
-.night .tab:not([aria-pressed='true']) svg {
-  stroke: var(--text);
-}
-.night .tab:not([aria-pressed='true']) svg [fill] {
-  fill: var(--paper);
-}
-
 .library .menu[hidden] + div {
   grid-column: 1/-1;
 }

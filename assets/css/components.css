@@ -36,35 +36,10 @@ nav {
   font-size: max(1rem, 1.68cqw);
   font-weight: 575;
 }
-nav a,
-.theme {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.36em;
-}
 nav [aria-current='page'] {
   text-decoration: underline;
   text-decoration-thickness: 0.16em;
   text-underline-offset: 0.32em;
-}
-.theme {
-  padding: 0.38em;
-  border: var(--border);
-  border-radius: 50%;
-  background: var(--paper);
-  box-shadow: 0.12em 0.15em var(--line);
-}
-.theme svg {
-  width: 1.2em;
-  height: 1.2em;
-}
-.theme .sun,
-.night .theme .moon {
-  display: none;
-}
-.night .theme .sun {
-  display: block;
-  color: var(--yellow);
 }
 .cta {
   font-size: max(1rem, 1.87cqw);
@@ -84,13 +59,11 @@ nav [aria-current='page'] {
   height: 1.18em;
 }
 .cta:hover,
-.theme:hover,
 .mode:hover {
   transform: translateY(-0.13em);
   text-decoration: none;
 }
-.cta:active,
-.theme:active {
+.cta:active {
   transform: translate(0.12em, 0.12em);
   box-shadow: 0.12em 0.13em var(--line);
 }
@@ -132,10 +105,6 @@ footer button:hover {
   width: 22.5%;
   z-index: 1;
 }
-.night .pose {
-  filter: drop-shadow(0.14cqw 0.14cqw 0 #fff4ce) drop-shadow(-0.14cqw -0.14cqw 0 #fff4ce);
-}
-
 /* Extend the coloured bands to the viewport edges while keeping content aligned. */
 header,
 .hero,
